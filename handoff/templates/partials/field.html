@@ -1,0 +1,16 @@
+{# Поле с подписью. Для списка передайте options: [{id, name}]. Ошибка показывается, если задан error. #}
+{% macro field(id, name, label, type='number', value='', hint='', error='', options=None, min=None, max=None, disabled=False) -%}
+<div class="field"{% if error %} data-invalid="true"{% endif %}>
+  <label class="field__label" for="{{ id }}">{{ label }}</label>
+  {% if options is not none -%}
+  <select class="field__control" id="{{ id }}" name="{{ name }}"{% if disabled %} disabled{% endif %}{% if error %} aria-invalid="true"{% endif %} aria-describedby="{{ id }}-hint{% if error %} {{ id }}-error{% endif %}">
+    <option value="">Выберите автомобиль</option>
+    {% for o in options %}<option value="{{ o.id }}"{% if o.id == value %} selected{% endif %}>{{ o.name }}</option>{% endfor %}
+  </select>
+  {%- else -%}
+  <input class="field__control" id="{{ id }}" name="{{ name }}" type="{{ type }}" inputmode="numeric" value="{{ value }}"{% if min is not none %} data-min="{{ min }}" data-max="{{ max }}"{% endif %}{% if disabled %} disabled{% endif %}{% if error %} aria-invalid="true"{% endif %} aria-describedby="{{ id }}-hint{% if error %} {{ id }}-error{% endif %}">
+  {%- endif %}
+  <span class="field__hint" id="{{ id }}-hint">{{ hint }}</span>
+  <span class="field__error" id="{{ id }}-error">{{ error }}</span>
+</div>
+{%- endmacro %}

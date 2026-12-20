@@ -1,0 +1,19 @@
+/* Раскладка витрины. Цвета, отступы и типографика берутся из токенов. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-page); color: var(--text-primary); font: var(--type-body); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: var(--space-48) var(--space-24); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
+.panel > * { min-width: 0; }
+h1 { font: var(--type-page); margin: 0; }
+h2 { font: var(--type-section); margin: 0; }
+h3 { font: var(--type-secondary); font-weight: 600; margin: 0; color: var(--text-muted); }
+p { margin: 0; }
+.panel { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: var(--space-32); display: grid; gap: var(--space-24); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: flex-start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); }
+.sw { display: grid; gap: var(--space-8); font: var(--type-caption); }
+.sw i { display: block; height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border-default); }
+.palette { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-16); }
+.spacing { display: grid; gap: var(--space-8); }
+.spacing div { display: flex; gap: var(--space-16); align-items: center; font: var(--type-secondary); }
+.spacing i { display: block; height: 12px; background: var(--accent); border-radius: var(--space-4); }
+@media (max-width: 850px) { .grid-3, .palette { grid-template-columns: 1fr 1fr; } .panel { padding: var(--space-16); } }

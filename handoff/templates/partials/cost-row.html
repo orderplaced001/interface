@@ -1,0 +1,17 @@
+{# Строка чека. Для оценки модели добавляются метка надёжности и диапазон. #}
+{% from 'partials/badge.html' import badge %}
+{% from 'partials/range-bar.html' import range_bar %}
+{% macro cost_row(line) -%}
+<div class="cost-row{% if line.memo %} cost-row--memo{% endif %}">
+  <span class="cost-row__title">{{ line.title }}{% if line.memo %}<span class="cost-row__note">учтена через потерю стоимости</span>{% endif %}</span>
+  <span class="cost-row__value">{% if line.kind == 'model' %}примерно {% endif %}{{ line.value | rub }}</span>
+  {% if not line.memo %}
+  <div class="cost-row__range">
+    {% if line.kind == 'model' %}{{ badge(line.data, 'Оценка · много данных по этой модели' if line.data == 'many' else 'Оценка · мало данных, оценка грубая') }}
+    {% elif line.kind == 'own' %}{{ badge('own', 'Ваша цифра') }}
+    {% else %}{{ badge('tariff', 'По тарифу') }}{% endif %}
+  </div>
+  {% endif %}
+  {% if line.kind == 'model' %}<div class="cost-row__range">{{ range_bar(line) }}</div>{% endif %}
+</div>
+{%- endmacro %}

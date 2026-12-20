@@ -1,0 +1,9 @@
+{# Принимает message (причина) и необязательные retry_url, edit_url. Введённые условия не теряются. #}
+{% from 'partials/notice.html' import notice %}
+{% from 'partials/button.html' import button %}
+<div class="card">
+  {% call notice('error', 'Не удалось получить оценку модели') %}
+    <p>{{ message | default('Тарифные статьи посчитаны, но потерю стоимости и расходы на ремонт оценить не вышло. Ваши условия сохранены.') }}</p>
+    <div class="notice__actions">{{ button('Повторить расчёт', href=retry_url | default('#calc-form')) }}{{ button('Изменить условия', variant='secondary', href=edit_url | default('#calc-form')) }}</div>
+  {% endcall %}
+</div>

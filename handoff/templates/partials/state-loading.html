@@ -1,0 +1,9 @@
+{% from 'partials/button.html' import button %}
+<div class="card" aria-busy="true">
+  <h2>Считаем. Обычно это занимает 3–5 секунд</h2>
+  <div class="stack">
+    <div class="skeleton" data-stage="done"><p class="loader-label">Топливо, страховка и налог посчитаны по тарифам</p><div class="skeleton__bar skeleton__bar--wide"></div><div class="skeleton__bar"></div></div>
+    <div class="skeleton" data-stage="running"><p class="loader-label">Оцениваем потерю стоимости и расходы на ремонт…</p><div class="skeleton__bar skeleton__bar--wide"></div><div class="skeleton__bar"></div></div>
+  </div>
+  {{ button('Считаем…', busy=True) }}
+</div>

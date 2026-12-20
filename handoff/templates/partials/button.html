@@ -1,0 +1,9 @@
+{# Кнопка или ссылка. variant: primary | secondary. busy: показывает индикатор и блокирует действие. #}
+{% macro button(label, variant='primary', type='button', href=None, disabled=False, busy=False, id=None) -%}
+{%- set cls = 'btn' ~ (' btn--secondary' if variant == 'secondary' else '') -%}
+{%- if href -%}
+<a class="{{ cls }}" href="{{ href }}"{% if id %} id="{{ id }}"{% endif %}>{{ label }}</a>
+{%- else -%}
+<button class="{{ cls }}" type="{{ type }}"{% if id %} id="{{ id }}"{% endif %}{% if disabled or busy %} disabled{% endif %}{% if busy %} aria-busy="true"{% endif %}>{{ label }}</button>
+{%- endif -%}
+{%- endmacro %}

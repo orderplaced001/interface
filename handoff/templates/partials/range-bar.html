@@ -1,0 +1,13 @@
+{# Диапазон оценки: закрашена неопределённость, штрих показывает ожидаемое значение. #}
+{% macro range_bar(line) -%}
+{%- set pad = (line.high - line.low) * 0.35 -%}
+{%- set lo = line.low - pad -%}
+{%- set span = (line.high + pad) - lo -%}
+{%- set left = ((line.low - lo) / span * 100) | round(1) -%}
+{%- set width = ((line.high - line.low) / span * 100) | round(1) -%}
+{%- set mid = ((line.value - lo) / span * 100) | round(1) -%}
+<div class="range" role="img" aria-label="Диапазон: от {{ line.low | rub }} до {{ line.high | rub }}, ожидаемое значение {{ line.value | rub }}">
+  <div class="range__track"><div class="range__span" style="left:{{ left }}%;width:{{ width }}%"></div><div class="range__mid" style="left:{{ mid }}%"></div></div>
+  <div class="range__scale" aria-hidden="true"><span>{{ line.low | rub }}</span><span>{{ line.high | rub }}</span></div>
+</div>
+{%- endmacro %}

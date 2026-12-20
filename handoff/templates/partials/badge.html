@@ -1,0 +1,2 @@
+{# Метка. kind: many | few | own | tariff. Текст обязателен: цвет один не различает состояния. #}
+{% macro badge(kind, text) -%}<span class="badge" data-data="{{ kind }}">{{ text }}</span>{%- endmacro %}

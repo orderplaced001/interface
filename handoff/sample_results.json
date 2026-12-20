@@ -1,0 +1,180 @@
+{
+  "models": [
+    {
+      "id": "sedan-c",
+      "name": "Седан C-класса, бензин 1.6, АТ"
+    },
+    {
+      "id": "cross-b",
+      "name": "Кроссовер B-класса, бензин 1.6"
+    },
+    {
+      "id": "cross-h",
+      "name": "Кроссовер B-класса, гибрид 1.8"
+    },
+    {
+      "id": "hatch-a",
+      "name": "Хэтчбек A-класса, бензин 1.4"
+    },
+    {
+      "id": "wagon-d",
+      "name": "Универсал D-класса, дизель 2.0"
+    }
+  ],
+  "samples": [
+    {
+      "model": "cross-b",
+      "modelName": "Кроссовер B-класса, бензин 1.6",
+      "km": 15000,
+      "years": 4,
+      "data": "many",
+      "lines": [
+        {
+          "key": "purchase",
+          "title": "Покупка",
+          "kind": "fixed",
+          "note": "цена комплектации",
+          "value": 2500000,
+          "low": 2500000,
+          "high": 2500000,
+          "memo": true
+        },
+        {
+          "key": "loss",
+          "title": "Потеря стоимости при перепродаже",
+          "kind": "model",
+          "note": "оценка",
+          "value": 825800,
+          "low": 691900,
+          "high": 959800,
+          "data": "many"
+        },
+        {
+          "key": "fuel",
+          "title": "Топливо",
+          "kind": "tariff",
+          "note": "по пробегу и тарифу",
+          "value": 292300,
+          "low": 292300,
+          "high": 292300
+        },
+        {
+          "key": "insurance",
+          "title": "Страховка",
+          "kind": "tariff",
+          "note": "по тарифу",
+          "value": 486000,
+          "low": 486000,
+          "high": 486000
+        },
+        {
+          "key": "tax",
+          "title": "Транспортный налог",
+          "kind": "tariff",
+          "note": "по ставке региона",
+          "value": 11400,
+          "low": 11400,
+          "high": 11400
+        },
+        {
+          "key": "maintenance",
+          "title": "Обслуживание и ремонт",
+          "kind": "model",
+          "note": "оценка",
+          "value": 296100,
+          "low": 251700,
+          "high": 340500,
+          "data": "many"
+        }
+      ],
+      "total": {
+        "value": 1911600,
+        "low": 1733300,
+        "high": 2090000
+      },
+      "perMonth": {
+        "value": 39800,
+        "low": 36100,
+        "high": 43500
+      },
+      "confidence": "many"
+    },
+    {
+      "model": "cross-h",
+      "modelName": "Кроссовер B-класса, гибрид 1.8",
+      "km": 15000,
+      "years": 4,
+      "data": "few",
+      "lines": [
+        {
+          "key": "purchase",
+          "title": "Покупка",
+          "kind": "fixed",
+          "note": "цена комплектации",
+          "value": 3000000,
+          "low": 3000000,
+          "high": 3000000,
+          "memo": true
+        },
+        {
+          "key": "loss",
+          "title": "Потеря стоимости при перепродаже",
+          "kind": "model",
+          "note": "оценка",
+          "value": 1162900,
+          "low": 832200,
+          "high": 1493600,
+          "data": "few"
+        },
+        {
+          "key": "fuel",
+          "title": "Топливо",
+          "kind": "tariff",
+          "note": "по пробегу и тарифу",
+          "value": 181000,
+          "low": 181000,
+          "high": 181000
+        },
+        {
+          "key": "insurance",
+          "title": "Страховка",
+          "kind": "tariff",
+          "note": "по тарифу",
+          "value": 576000,
+          "low": 576000,
+          "high": 576000
+        },
+        {
+          "key": "tax",
+          "title": "Транспортный налог",
+          "kind": "tariff",
+          "note": "по ставке региона",
+          "value": 19600,
+          "low": 19600,
+          "high": 19600
+        },
+        {
+          "key": "maintenance",
+          "title": "Обслуживание и ремонт",
+          "kind": "model",
+          "note": "оценка",
+          "value": 275800,
+          "low": 193000,
+          "high": 358500,
+          "data": "few"
+        }
+      ],
+      "total": {
+        "value": 2215300,
+        "low": 1801800,
+        "high": 2628700
+      },
+      "perMonth": {
+        "value": 46200,
+        "low": 37500,
+        "high": 54800
+      },
+      "confidence": "few"
+    }
+  ]
+}

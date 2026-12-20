@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'partials/field.html' import field %}
+{% from 'partials/button.html' import button %}
+{% block title %}Реальная цена — сколько машина стоит на самом деле{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero__text">
+    <h1 style="font: var(--type-display)">Сколько машина стоит на самом деле</h1>
+    <p class="lead">За 2–3 минуты узнайте примерную стоимость владения: за месяц и за весь срок. Покажем, из чего она состоит и насколько оценка неточная.</p>
+  </div>
+  <form class="card" id="calc-form" action="{{ analyze_url }}" method="get" novalidate>
+    <h2>Что считаем</h2>
+    <div class="form-grid">
+      <div style="grid-column: 1 / -1">{{ field('model', 'model', 'Автомобиль', options=models, hint='Пока пять примеров. Регион расчёта: Москва.') }}</div>
+      {{ field('km', 'km', 'Пробег в год, км', value=15000, min=limits.km[0], max=limits.km[1], hint='Обычно 10 000–20 000') }}
+      {{ field('years', 'years', 'Срок владения, лет', value=4, min=limits.years[0], max=limits.years[1], hint='От 1 до 7 лет') }}
+    </div>
+    {{ button('Рассчитать', type='submit') }}
+  </form>
+</section>
+<section aria-labelledby="out-title" class="stack">
+  <h2 id="out-title">Результат</h2>
+  <div id="analysis-output" aria-live="polite">{% include 'partials/state-empty.html' %}</div>
+</section>
+{% endblock %}

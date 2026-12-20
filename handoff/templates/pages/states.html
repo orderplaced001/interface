@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Состояния экрана результата — Реальная цена{% endblock %}
+{% block content %}
+<h1>Состояния экрана результата</h1>
+<section class="stack" aria-labelledby="st-empty"><h2 id="st-empty">Пусто</h2>{% include 'partials/state-empty.html' %}</section>
+<section class="stack" aria-labelledby="st-load"><h2 id="st-load">Загрузка</h2>{% include 'partials/state-loading.html' %}</section>
+<section class="stack" aria-labelledby="st-err"><h2 id="st-err">Ошибка</h2>{% include 'partials/state-error.html' %}</section>
+{% for r in samples %}
+<section class="stack" aria-labelledby="st-res-{{ loop.index }}"><h2 id="st-res-{{ loop.index }}">Результат{{ ': много данных' if r.confidence == 'many' else ': мало данных' }}</h2>
+{% with result = r %}{% include 'partials/state-result.html' %}{% endwith %}</section>
+{% endfor %}
+{% endblock %}

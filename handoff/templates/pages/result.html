@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% from 'partials/button.html' import button %}
+{% block title %}{{ result.model_name }}: оценка стоимости владения — Реальная цена{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Оценка стоимости владения</h1>
+<div style="max-width: 800px; display: grid">{% include 'partials/state-result.html' %}</div>
+<div>{{ button('Новый расчёт', variant='secondary', href=upload_url) }}</div>
+{% endblock %}

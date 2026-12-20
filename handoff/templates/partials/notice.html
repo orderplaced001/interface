@@ -1,0 +1,7 @@
+{# Уведомление. tone: info | warning | error. Для ошибки после действия используется role="alert". #}
+{% macro notice(tone, title) -%}
+<div class="notice" data-tone="{{ tone }}"{% if tone == 'error' %} role="alert"{% endif %}>
+  <p class="notice__title">{{ title }}</p>
+  {% if caller %}<div>{{ caller() }}</div>{% endif %}
+</div>
+{%- endmacro %}

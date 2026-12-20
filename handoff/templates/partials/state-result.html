@@ -1,0 +1,17 @@
+{# Принимает нормализованный result (см. README, контракт данных). #}
+{% from 'partials/badge.html' import badge %}
+{% from 'partials/cost-row.html' import cost_row %}
+<section class="card summary" aria-labelledby="res-title-{{ result.model_id }}">
+  <div class="summary__row">{{ badge(result.confidence, 'Много данных по этой модели' if result.confidence == 'many' else 'Мало данных, оценка грубая') }}<span class="muted">Пробег {{ result.km | thousands }} км в год · {{ result.years | years_text }}</span></div>
+  <h2 id="res-title-{{ result.model_id }}" style="font: var(--type-section); color: var(--text-secondary)">{{ result.model_name }}</h2>
+  <p class="summary__money">Примерно {{ result.per_month.value | rub }} в месяц</p>
+  <p class="muted">Диапазон оценки: {{ result.per_month.low | rub }} – {{ result.per_month.high | rub }} в месяц</p>
+  <p>За {{ result.years | years_text }} примерно {{ result.total.value | rub }} (диапазон {{ result.total.low | rub }} – {{ result.total.high | rub }}).</p>
+</section>
+<section class="card" style="margin-top: var(--space-24)" aria-label="Из чего складывается: {{ result.model_name }}">
+  <div class="receipt__head"><h3 style="font: var(--type-section); margin: 0">Из чего складывается</h3><span class="muted">как в чеке</span></div>
+  <div class="receipt">
+    {% for line in result.lines %}{{ cost_row(line) }}{% endfor %}
+    <div class="cost-row cost-row--total"><span class="cost-row__title">Итого расходов за срок</span><span class="cost-row__value">примерно {{ result.total.value | rub }}</span></div>
+  </div>
+</section>

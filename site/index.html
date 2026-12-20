@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реальная цена — сколько машина стоит на самом деле</title>
+  <meta name="description" content="Оценка полной стоимости владения автомобилем за месяц и за весь срок, с честным диапазоном.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 3h20v26l-4-3-3 3-3-3-3 3-3-3-4 3z" fill="#dcebe7" stroke="#1f6b5f" stroke-width="2" stroke-linejoin="round"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#1f6b5f" stroke-width="2" stroke-linecap="round"/></svg>
+        Реальная цена
+      </a>
+      <nav class="site-nav" aria-label="Разделы"><a href="#how">Как считаем</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div class="hero__text">
+        <h1>Сколько машина стоит на самом деле</h1>
+        <p class="lead">За 2–3 минуты узнайте примерную стоимость владения: за месяц и за весь срок. Покажем, из чего она состоит и насколько оценка неточная.</p>
+        <p class="muted">Примеры для быстрого старта:</p>
+        <ul class="chips" aria-label="Примеры">
+          <li><a class="chip" href="result.html?model=hatch-a&amp;km=10000&amp;years=4">Первая машина: хэтчбек, 10 000 км, 4 года</a></li>
+          <li><a class="chip" href="result.html?model=cross-b&amp;km=15000&amp;years=4&amp;b=cross-h">Бензин против гибрида</a></li>
+        </ul>
+      </div>
+
+      <form class="card" id="calc-form" action="result.html" method="get" novalidate>
+        <h2>Что считаем</h2>
+        <div class="form-grid">
+          <div class="field" data-field="model">
+            <label class="field__label" for="model">Автомобиль</label>
+            <select class="field__control" id="model" name="model" required aria-describedby="model-hint"></select>
+            <span class="field__hint" id="model-hint">Пока пять примеров. Регион расчёта: Москва.</span>
+            <span class="field__error" id="model-error">Выберите автомобиль из списка</span>
+          </div>
+          <div class="field" data-field="km">
+            <label class="field__label" for="km">Пробег в год, км</label>
+            <input class="field__control" id="km" name="km" type="number" inputmode="numeric" value="15000" aria-describedby="km-hint">
+            <span class="field__hint" id="km-hint">Обычно 10 000–20 000</span>
+            <span class="field__error" id="km-error"></span>
+          </div>
+          <div class="field" data-field="years">
+            <label class="field__label" for="years">Срок владения, лет</label>
+            <input class="field__control" id="years" name="years" type="number" inputmode="numeric" value="4" aria-describedby="years-hint">
+            <span class="field__hint" id="years-hint">От 1 до 7 лет</span>
+            <span class="field__error" id="years-error"></span>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" name="fail" value="1"> Имитировать сбой расчёта (для проверки состояния ошибки)</label>
+        <button class="btn" type="submit">Рассчитать</button>
+      </form>
+    </section>
+
+    <section id="how" aria-labelledby="how-title" class="stack">
+      <h2 id="how-title">Как мы считаем</h2>
+      <div class="how">
+        <div class="card how__item"><h3 class="visually-hidden">По тарифам</h3><span class="badge" data-data="tariff">По тарифу</span><p>Топливо, страховка и налог считаются по условным тарифам и вашему пробегу. Это обычные цифры.</p></div>
+        <div class="card how__item"><h3 class="visually-hidden">Оценка модели</h3><span class="badge" data-data="many">Оценка модели</span><p>Потерю стоимости при перепродаже и расходы на обслуживание и ремонт оценивает модель. Поэтому для них показываем диапазон.</p></div>
+        <div class="card how__item"><h3 class="visually-hidden">Ваши цифры</h3><span class="badge" data-data="own">Ваша цифра</span><p>Если вы знаете реальную цену страховки или обслуживания, впишите её, и оценка заменится вашим числом.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>Данные иллюстративные: цифры приблизительные и не являются финансовой рекомендацией. Условные тарифы одного региона (Москва).</p></div></footer>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

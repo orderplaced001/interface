@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реальная цена: витрина дизайн-системы</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body style="font-family: var(--font-family)">
+<main class="wrap">
+  <h1>Реальная цена: дизайн-система</h1>
+
+  <section class="panel" id="tokens" aria-labelledby="t-title">
+    <h2 id="t-title">Токены</h2>
+    <h3>Цвета (14)</h3>
+    <div class="palette" id="palette"></div>
+    <h3>Шкала отступов</h3>
+    <div class="spacing" id="spacing"></div>
+    <h3>Типографика</h3>
+    <div class="row" style="display:grid">
+      <p style="font: var(--type-display)">Display 48 / 56</p>
+      <p style="font: var(--type-page)">Заголовок страницы 40 / 48</p>
+      <p style="font: var(--type-section)">Заголовок блока 20 / 28</p>
+      <p style="font: var(--type-body)">Основной текст 16 / 24</p>
+      <p style="font: var(--type-secondary)">Вторичный текст 14 / 20</p>
+      <p style="font: var(--type-caption)">Подпись 12 / 16</p>
+    </div>
+  </section>
+
+  <section class="panel" id="components" aria-labelledby="c-title">
+    <h2 id="c-title">Компоненты и состояния</h2>
+
+    <h3>1. Кнопка: обычная, наведение, нажатие, фокус, блокировка, загрузка</h3>
+    <div class="row">
+      <button class="btn" type="button">Рассчитать</button>
+      <button class="btn is-hover" type="button">Наведение</button>
+      <button class="btn is-active" type="button">Нажатие</button>
+      <button class="btn is-focus" type="button">Фокус</button>
+      <button class="btn" type="button" disabled>Блокировка</button>
+      <button class="btn" type="button" aria-busy="true" disabled>Считаем…</button>
+    </div>
+    <div class="row">
+      <button class="btn btn--secondary" type="button">Вторичная</button>
+      <button class="btn btn--secondary is-hover" type="button">Наведение</button>
+      <button class="btn btn--secondary is-active" type="button">Нажатие</button>
+      <button class="btn btn--secondary is-focus" type="button">Фокус</button>
+      <button class="btn btn--secondary" type="button" disabled>Блокировка</button>
+    </div>
+
+    <h3>2. Поле: пустое, фокус, заполнено, ошибка, недоступно</h3>
+    <div class="grid-3">
+      <div class="field"><label class="field__label" for="f1">Пустое</label><input class="field__control" id="f1" type="number" placeholder="15000"><span class="field__hint">Подсказка под полем</span></div>
+      <div class="field"><label class="field__label" for="f2">В фокусе</label><input class="field__control is-focus" id="f2" type="number" value="15000"></div>
+      <div class="field"><label class="field__label" for="f3">Заполнено</label><input class="field__control" id="f3" type="number" value="12000"></div>
+      <div class="field" data-invalid="true"><label class="field__label" for="f4">Ошибка</label><input class="field__control" id="f4" type="number" value="900000" aria-invalid="true" aria-describedby="f4e"><span class="field__error" id="f4e">Годовой пробег обычно от 1000 до 60000 км</span></div>
+      <div class="field"><label class="field__label" for="f5">Недоступно</label><input class="field__control" id="f5" type="number" value="15000" disabled></div>
+    </div>
+
+    <h3>3. Строка чека: обычная, оценка, итог</h3>
+    <div style="max-width:640px">
+      <div class="cost-row"><span class="cost-row__title">Топливо</span><span class="cost-row__value">292 300 ₽</span><div class="cost-row__range"><span class="badge" data-data="tariff">По тарифу</span></div></div>
+      <div class="cost-row cost-row--memo"><span class="cost-row__title">Покупка<span class="cost-row__note">учтена через потерю стоимости</span></span><span class="cost-row__value">2 500 000 ₽</span></div>
+      <div class="cost-row cost-row--total"><span class="cost-row__title">Итого расходов за срок</span><span class="cost-row__value">примерно 1 911 600 ₽</span></div>
+    </div>
+
+    <h3>4. Диапазон: много данных, мало данных</h3>
+    <div class="grid-3">
+      <div class="range"><div class="range__track"><div class="range__span" style="left:20%;width:60%"></div><div class="range__mid" style="left:50%"></div></div><div class="range__scale"><span>691 900 ₽</span><span>959 800 ₽</span></div></div>
+      <div class="range"><div class="range__track"><div class="range__span" style="left:8%;width:84%"></div><div class="range__mid" style="left:50%"></div></div><div class="range__scale"><span>832 200 ₽</span><span>1 493 600 ₽</span></div></div>
+    </div>
+
+    <h3>5. Метка надёжности</h3>
+    <div class="row">
+      <span class="badge" data-data="many">Много данных по этой модели</span>
+      <span class="badge" data-data="few">Мало данных, оценка грубая</span>
+      <span class="badge" data-data="own">Ваша цифра</span>
+      <span class="badge" data-data="tariff">По тарифу</span>
+    </div>
+
+    <h3>6. Уведомление: информация, внимание, ошибка</h3>
+    <div class="grid-3">
+      <div class="notice" data-tone="info"><p class="notice__title">Ссылка скопирована</p></div>
+      <div class="notice" data-tone="warning"><p class="notice__title">Этой модели пока нет в базе</p><p>Вот похожие варианты.</p></div>
+      <div class="notice" data-tone="error" role="alert"><p class="notice__title">Не удалось получить оценку</p><div class="notice__actions"><a class="btn" href="#">Повторить расчёт</a></div></div>
+    </div>
+
+    <h3>7. Загрузка: идёт, готово</h3>
+    <div class="grid-3">
+      <div class="skeleton" data-stage="running"><p class="loader-label">Оцениваем потерю стоимости…</p><div class="skeleton__bar skeleton__bar--wide"></div><div class="skeleton__bar"></div></div>
+      <div class="skeleton" data-stage="done"><p class="loader-label">Тарифные статьи посчитаны</p><div class="skeleton__bar skeleton__bar--wide"></div><div class="skeleton__bar"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="states" aria-labelledby="s-title">
+    <h2 id="s-title">Состояния экрана результата</h2>
+    <div class="grid-3">
+      <div style="display:grid;gap:var(--space-16)"><h3>Пусто</h3><div class="notice"><p class="notice__title">Здесь появится оценка</p><p>Выберите автомобиль и условия.</p><div class="notice__actions"><a class="btn" href="#">Выбрать автомобиль</a></div></div></div>
+      <div style="display:grid;gap:var(--space-16)"><h3>Загрузка</h3><div class="skeleton" data-stage="running"><p class="loader-label">Считаем. Обычно 3–5 секунд.</p><div class="skeleton__bar skeleton__bar--wide"></div><div class="skeleton__bar"></div><div class="skeleton__bar"></div></div></div>
+      <div style="display:grid;gap:var(--space-16)"><h3>Ошибка</h3><div class="notice" data-tone="error" role="alert"><p class="notice__title">Не удалось получить оценку модели</p><p>Условия сохранены.</p><div class="notice__actions"><a class="btn" href="#">Повторить расчёт</a></div></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="stress" aria-labelledby="x-title">
+    <h2 id="x-title">Стресс-тест</h2>
+    <div style="max-width:420px">
+      <div class="cost-row"><span class="cost-row__title">Очень_длинное_название_статьи_без_пробелов_которое_не_должно_ломать_вёрстку_ни_на_каком_экране</span><span class="cost-row__value">примерно 99 999 999 ₽</span><div class="cost-row__range"><span class="badge" data-data="few">Мало данных, оценка грубая</span></div></div>
+      <div class="cost-row"><span class="cost-row__title">Потеря стоимости при перепродаже за семь лет при максимальном пробеге</span><span class="cost-row__value">примерно 3 400 000 ₽</span></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var cs = getComputedStyle(document.documentElement);
+  var colors = ['bg-page','bg-card','bg-subtle','text-primary','text-secondary','text-muted','border-default','accent','accent-hover','accent-soft','status-warning','status-warning-bg','status-error','status-error-bg'];
+  var pal = document.getElementById('palette');
+  colors.forEach(function (n) {
+    var d = document.createElement('div'); d.className = 'sw';
+    var i = document.createElement('i'); i.style.background = 'var(--' + n + ')';
+    var a = document.createElement('span'); a.textContent = '--' + n;
+    var b = document.createElement('span'); b.textContent = cs.getPropertyValue('--' + n).trim();
+    d.appendChild(i); d.appendChild(a); d.appendChild(b); pal.appendChild(d);
+  });
+  var sp = document.getElementById('spacing');
+  [4, 8, 12, 16, 24, 32, 48, 64, 96].forEach(function (n) {
+    var d = document.createElement('div'); var i = document.createElement('i'); i.style.width = n + 'px';
+    var t = document.createElement('span'); t.textContent = '--space-' + n + ' · ' + n + ' px';
+    d.appendChild(i); d.appendChild(t); sp.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
